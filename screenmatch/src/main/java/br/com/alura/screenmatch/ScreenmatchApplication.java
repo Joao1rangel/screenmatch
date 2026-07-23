@@ -1,5 +1,6 @@
 package br.com.alura.screenmatch;
 
+import br.com.alura.screenmatch.model.DadosEpisodiio;
 import br.com.alura.screenmatch.model.DadosSerie;
 import br.com.alura.screenmatch.service.ConsumoApi;
 import br.com.alura.screenmatch.service.ConverteDados;
@@ -22,7 +23,10 @@ public class ScreenmatchApplication implements CommandLineRunner {
 		//json = consumoApi.obterDados("");
 		//System.out.println(json);
 		ConverteDados conversor = new ConverteDados();
-		DadosSerie dados = conversor.obterDados(json, DadosSerie.class);
-		System.out.println(dados);
+		DadosSerie dadoserie = conversor.obterDados(json, DadosSerie.class);
+		System.out.println(dadoserie);
+		json = consumoApi.obterDados("https://www.omdbapi.com/?t=Gilmore+Girls&season=1&episode=2&apikey=2ad37036");
+		DadosEpisodiio dadosepisodio = conversor.obterDados(json, DadosEpisodiio.class);
+		System.out.println(dadosepisodio);
 	}
 }
