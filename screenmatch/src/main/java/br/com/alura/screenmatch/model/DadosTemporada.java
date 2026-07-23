@@ -7,5 +7,5 @@ import java.util.List;
 @JsonIgnoreProperties(ignoreUnknown = true)
 
 public record DadosTemporada(@JsonAlias("Season") Integer numeroTemporada,
-                             @JsonAlias("Episodes") List<DadosEpisodiio> episodios) {
+                             @JsonAlias("Episodes") List<DadosEpisodio> episodios) {
 }
